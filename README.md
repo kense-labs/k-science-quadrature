@@ -1,6 +1,6 @@
 # k-science-quadrature
 
-K1630 · 高斯求积 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1630 · 高斯求积 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 2/3/4 节点 Gauss-Legendre 高斯求积，映射任意区间 [a,b] 并对最高 2n-1 次多项式精确积分。
 
@@ -11,7 +11,7 @@ K1630 · 高斯求积 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import science_quadrature;`：
 
 ```sh
-k add kense-labs/k-science-quadrature --version "^0.1.0"
+k add kense-labs/k-science-quadrature --version "^0.1.1"
 k lock
 k audit
 ```
