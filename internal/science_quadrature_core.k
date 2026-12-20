@@ -1,4 +1,4 @@
-namespace core;
+namespace science_quadrature_core;
 
 import std;
 

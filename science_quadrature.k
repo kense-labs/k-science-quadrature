@@ -1,7 +1,7 @@
 namespace science_quadrature;
 
 import std;
-import .internal.core;
+import .internal.science_quadrature_core;
 
 struct QuadResult {
     ok:    bool = false,
@@ -24,19 +24,19 @@ fn quadrature(c0: f64, c1: f64, c2: f64, c3: f64, a: f64, b: f64, order: i64) ->
     var sum = 0.0;
     if order == 2 {
         let p = 0.57735026918962576451;
-        sum = core::eval_f(c0, c1, c2, c3, mid - half * p) + core::eval_f(c0, c1, c2, c3, mid + half * p);
+        sum = science_quadrature_core::eval_f(c0, c1, c2, c3, mid - half * p) + science_quadrature_core::eval_f(c0, c1, c2, c3, mid + half * p);
     } else if order == 3 {
         let p = 0.77459666924148337704;
-        sum = (5.0 / 9.0) * core::eval_f(c0, c1, c2, c3, mid - half * p)
-            + (8.0 / 9.0) * core::eval_f(c0, c1, c2, c3, mid)
-            + (5.0 / 9.0) * core::eval_f(c0, c1, c2, c3, mid + half * p);
+        sum = (5.0 / 9.0) * science_quadrature_core::eval_f(c0, c1, c2, c3, mid - half * p)
+            + (8.0 / 9.0) * science_quadrature_core::eval_f(c0, c1, c2, c3, mid)
+            + (5.0 / 9.0) * science_quadrature_core::eval_f(c0, c1, c2, c3, mid + half * p);
     } else {
         let p1 = 0.33998104358485626480;
         let p2 = 0.86113631159405257522;
         let w1 = 0.65214515486254614263;
         let w2 = 0.34785484513745385737;
-        sum = w1 * (core::eval_f(c0, c1, c2, c3, mid - half * p1) + core::eval_f(c0, c1, c2, c3, mid + half * p1))
-            + w2 * (core::eval_f(c0, c1, c2, c3, mid - half * p2) + core::eval_f(c0, c1, c2, c3, mid + half * p2));
+        sum = w1 * (science_quadrature_core::eval_f(c0, c1, c2, c3, mid - half * p1) + science_quadrature_core::eval_f(c0, c1, c2, c3, mid + half * p1))
+            + w2 * (science_quadrature_core::eval_f(c0, c1, c2, c3, mid - half * p2) + science_quadrature_core::eval_f(c0, c1, c2, c3, mid + half * p2));
     }
     return QuadResult { ok: true, rc: 0, order: order, value: half * sum };
 }
