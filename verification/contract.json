@@ -1,0 +1,8 @@
+{
+  "scope": "2/3/4 节点 Gauss-Legendre 高斯求积，映射任意区间 [a,b] 并对最高 2n-1 次多项式精确积分。",
+  "domain": "求积节点数 1..5 与区间上下限组合共 25 组状态，对照三次多项式解析积分。",
+  "mutant": [
+    "    if order < 2 || order > 4 || a >= b {",
+    "    if order < 2 || order >= 4 || a >= b {"
+  ]
+}
