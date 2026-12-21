@@ -10,12 +10,12 @@ struct QuadResult {
     value: f64  = 0.0,
 }
 
-fn quadrature_diagnostic(rc: i64) -> const u8[:] {
+inline fn quadrature_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "order must be 2..4 and a < b";
 }
 
-fn quadrature(c0: f64, c1: f64, c2: f64, c3: f64, a: f64, b: f64, order: i64) -> QuadResult {
+inline fn quadrature(c0: f64, c1: f64, c2: f64, c3: f64, a: f64, b: f64, order: i64) -> QuadResult {
     if order < 2 || order > 4 || a >= b {
         return QuadResult { ok: false, rc: 1, .. };
     }
